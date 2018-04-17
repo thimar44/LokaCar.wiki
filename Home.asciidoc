@@ -1,16 +1,33 @@
- public boolean isRegistered(String login, String password){
-        boolean registered = false;
-        SQLiteDatabase db = dbHelper.getWritableDatabase();
-        Cursor c = db.query(DataContract.TABLE_PERSONNE_NAME, null,
-                "IDENTIFIANT=\"" + login + "\" AND MOTDEPASSE = \"" + password + "\"", null,null,null,null);
+        TypeVehicule typeVehicule1 = new TypeVehicule(1, "Routière");
+        TypeVehicule typeVehicule2 = new TypeVehicule(2, "Ville");
+        typeVehiculeDao.insertOrUpdate(typeVehicule1);
+        typeVehiculeDao.insertOrUpdate(typeVehicule2);
 
-        if(c.getCount() > 0){
-            registered = true;
-        }
+        TypeCarburant typeCarburant1 = new TypeCarburant(1, "Sans Plomb 95");
+        TypeCarburant typeCarburant2 = new TypeCarburant(2, "Sans Plomb 98");
+        TypeCarburant typeCarburant3 = new TypeCarburant(3, "Diesel");
+        typeCarburantDao.insertOrUpdate(typeCarburant1);
+        typeCarburantDao.insertOrUpdate(typeCarburant2);
+        typeCarburantDao.insertOrUpdate(typeCarburant3);
 
-        db.close();
+        Marque marque1 = new Marque(1, "Opel");
+        Marque marque2 = new Marque(2, "Renault");
+        Marque marque3 = new Marque(3, "Audi");
+        Marque marque4 = new Marque(4, "Mercedes");
+        Marque marque5 = new Marque(5, "Mini");
+        marqueDao.insertOrUpdate(marque1);
+        marqueDao.insertOrUpdate(marque2);
+        marqueDao.insertOrUpdate(marque3);
+        marqueDao.insertOrUpdate(marque4);
+        marqueDao.insertOrUpdate(marque5);
 
-        return registered;
-    }
 
+        Vehicule vehicule1 = new Vehicule(1, agenceTEST, typeVehicule1, typeCarburant1, 54700, 50, false, "Voiture numero une", "ER-874-DF", marque1);
+        Vehicule vehicule2 = new Vehicule(2, agenceTEST, typeVehicule2, typeCarburant3, 189560, 65, false, "Voiture numero quatre", "MF-365-GE", marque2);
+        Vehicule vehicule3 = new Vehicule(3, agenceTEST, typeVehicule1, typeCarburant2, 39845, 200, false, "Voiture numero trois", "ND-987-BF", marque4);
+        Vehicule vehicule4 = new Vehicule(4, agenceTEST, typeVehicule2, typeCarburant1, 76987, 89, false, "Voiture numero cinq", "QM-712-PO", marque5);
+        vehiculeDao.insertOrUpdate(vehicule1);
+        vehiculeDao.insertOrUpdate(vehicule2);
+        vehiculeDao.insertOrUpdate(vehicule3);
+        vehiculeDao.insertOrUpdate(vehicule4);
 
